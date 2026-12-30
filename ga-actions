@@ -1,0 +1,351 @@
+root@ubuntu:~$ pwd
+/root
+root@ubuntu:~$ cd /tmp/
+root@ubuntu:/tmp$ mkdir actions-runner && cd actions-runner
+root@ubuntu:/tmp/actions-runner$ curl -o actions-runner-linux-x64-2.338.2.tar.gz -L https://github.com/actions/runner/releases/download/v2.338.2/actions-runner-linux-x64-2.338.2.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  217M  100  217M    0     0  54.2M      0  0:00:04  0:00:04 --:--:-- 53.3M
+root@ubuntu:/tmp/actions-runner$ tar xzf ./actions-runner-linux-x64-2.338.2.tar.gz
+root@ubuntu:/tmp/actions-runner$ ls
+actions-runner-linux-x64-2.338.2.tar.gz  config.sh  externals                run-helper.sh.template  safe_sleep.sh
+bin                                      env.sh     run-helper.cmd.template  run.sh
+root@ubuntu:/tmp/actions-runner$ ls -lrt
+total 222776
+-rwxr-xr-x  1 1001 1001       751 Oct 26 14:25 safe_sleep.sh
+-rwxr-xr-x  1 1001 1001      2885 Oct 26 14:25 run.sh
+-rwxr-xr-x  1 1001 1001      2866 Oct 26 14:25 run-helper.sh.template
+-rw-r--r--  1 1001 1001      1824 Oct 26 14:25 run-helper.cmd.template
+-rwxr-xr-x  1 1001 1001       646 Oct 26 14:25 env.sh
+-rwxr-xr-x  1 1001 1001      2458 Oct 26 14:25 config.sh
+drwxr-xr-x  6 1001 1001      4096 Oct 26 14:26 externals
+drwxr-xr-x 17 1001 1001     20480 Oct 26 14:26 bin
+-rw-------  1 root root 228071396 Dec 30 09:51 actions-runner-linux-x64-2.338.2.tar.gz
+root@ubuntu:/tmp/actions-runner$ ./config.sh --url https://github.com/paindlasandeep/paindlasandeep --token AXXJ3L2JGH33BPCMQRZOK2TLGTQWM
+Must not run with sudo
+root@ubuntu:/tmp/actions-runner$ adduser githubrunner
+info: Adding user `githubrunner' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `githubrunner' (1001) ...
+info: Adding new user `githubrunner' (1001) with group `githubrunner (1001)' ...
+info: Creating home directory `/home/githubrunner' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for githubrunner
+Enter the new value, or press ENTER for the default
+        Full Name []:             
+        Room Number []: 
+        Work Phone []: 
+        Home Phone []: 
+        Other []: 
+Is the information correct? [Y/n] y
+info: Adding new user `githubrunner' to supplemental / extra groups `users' ...
+info: Adding user `githubrunner' to group `users' ...
+root@ubuntu:/tmp/actions-runner$ pwd
+/tmp/actions-runner
+root@ubuntu:/tmp/actions-runner$ chown -R githubrunner:githubrunner /tmp/actions-runner
+root@ubuntu:/tmp/actions-runner$ su - githubrunner
+githubrunner@ubuntu:~$ cd /tmp/actions-runner/
+githubrunner@ubuntu:/tmp/actions-runner$ ./config.sh --url https://github.com/paindlasandeep/paindlasandeep --token AXXJ3L2JGH33BPCMQRZOK2TLGTQWM
+
+--------------------------------------------------------------------------------
+|        ____ _ _   _   _       _          _        _   _                      |
+|       / ___(_) |_| | | |_   _| |__      / \   ___| |_(_) ___  _ __  ___      |
+|      | |  _| | __| |_| | | | | '_ \    / _ \ / __| __| |/ _ \| '_ \/ __|     |
+|      | |_| | | |_|  _  | |_| | |_) |  / ___ \ (__| |_| | (_) | | | \__ \     |
+|       \____|_|\__|_| |_|\__,_|_.__/  /_/   \_\___|\__|_|\___/|_| |_|___/     |
+|                                                                              |
+|                       Self-hosted runner registration                        |
+|                                                                              |
+--------------------------------------------------------------------------------
+
+# Authentication
+
+
+√ Connected to GitHub
+
+# Runner Registration
+
+Enter the name of the runner group to add this runner to: [press Enter for Default] sandeep-new
+
+Could not find any self-hosted runner group named "sandeep-new".
+githubrunner@ubuntu:/tmp/actions-runner$ ./config.sh --url https://github.com/paindlasandeep/paindlasandeep --token AXXJ3L2JGH33BPCMQRZOK2TLGTQWM
+
+--------------------------------------------------------------------------------
+|        ____ _ _   _   _       _          _        _   _                      |
+|       / ___(_) |_| | | |_   _| |__      / \   ___| |_(_) ___  _ __  ___      |
+|      | |  _| | __| |_| | | | | '_ \    / _ \ / __| __| |/ _ \| '_ \/ __|     |
+|      | |_| | | |_|  _  | |_| | |_) |  / ___ \ (__| |_| | (_) | | | \__ \     |
+|       \____|_|\__|_| |_|\__,_|_.__/  /_/   \_\___|\__|_|\___/|_| |_|___/     |
+|                                                                              |
+|                       Self-hosted runner registration                        |
+|                                                                              |
+--------------------------------------------------------------------------------
+
+# Authentication
+
+
+√ Connected to GitHub
+
+# Runner Registration
+
+Enter the name of the runner group to add this runner to: [press Enter for Default] 
+
+Enter the name of runner: [press Enter for ubuntu] sandeep-ga
+
+This runner will have the following labels: 'self-hosted', 'Linux', 'X64' 
+Enter any additional labels (ex. label-1,label-2): [press Enter to skip] ubuntu-ga
+
+√ Runner successfully added
+
+# Runner settings
+
+Enter name of work folder: [press Enter for _work] 
+
+√ Settings Saved.
+
+githubrunner@ubuntu:/tmp/actions-runner$ ./run.sh
+
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-30 10:04:21Z: Listening for Jobs
+^CExiting...
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+githubrunner@ubuntu:/tmp/actions-runner$ ls -lrt
+total 222796
+-rwxr-xr-x  1 githubrunner githubrunner       751 Oct 26 14:25 safe_sleep.sh
+-rwxr-xr-x  1 githubrunner githubrunner      2885 Oct 26 14:25 run.sh
+-rwxr-xr-x  1 githubrunner githubrunner      2866 Oct 26 14:25 run-helper.sh.template
+-rw-r--r--  1 githubrunner githubrunner      1824 Oct 26 14:25 run-helper.cmd.template
+-rwxr-xr-x  1 githubrunner githubrunner       646 Oct 26 14:25 env.sh
+-rwxr-xr-x  1 githubrunner githubrunner      2458 Oct 26 14:25 config.sh
+drwxr-xr-x  6 githubrunner githubrunner      4096 Oct 26 14:26 externals
+drwxr-xr-x 17 githubrunner githubrunner     20480 Oct 26 14:26 bin
+-rw-------  1 githubrunner githubrunner 228071396 Dec 30 09:51 actions-runner-linux-x64-2.338.2.tar.gz
+-rwxr-xr-x  1 githubrunner githubrunner      5246 Dec 30 10:02 svc.sh
+-rwxr-xr-x  1 githubrunner githubrunner      2866 Dec 30 10:04 run-helper.sh
+drwxrwxr-x  2 githubrunner githubrunner      4096 Dec 30 10:04 _diag
+drwxrwxr-x  2 githubrunner githubrunner      4096 Dec 30 10:04 _work
+githubrunner@ubuntu:/tmp/actions-runner$ ./svc.sh start
+Must run as sudo
+
+root@ubuntu:~$ cd /tmp/
+root@ubuntu:/tmp$ cd actions-runner/
+root@ubuntu:/tmp/actions-runner$ ./svc.sh start
+Failed to start actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service: Unit actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service not found.
+Failed: failed to start actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service
+root@ubuntu:/tmp/actions-runner$ cat svc.sh    
+#!/bin/bash
+
+SVC_NAME="actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service"
+SVC_NAME=${SVC_NAME// /_}
+SVC_DESCRIPTION="GitHub Actions Runner (paindlasandeep-paindlasandeep.sandeep-ga)"
+
+SVC_CMD=$1
+arg_2=${2}
+
+RUNNER_ROOT=`pwd`
+
+UNIT_PATH=/etc/systemd/system/${SVC_NAME}
+TEMPLATE_PATH=$GITHUB_ACTIONS_RUNNER_SERVICE_TEMPLATE
+IS_CUSTOM_TEMPLATE=0
+if [[ -z $TEMPLATE_PATH ]]; then
+    TEMPLATE_PATH=./bin/actions.runner.service.template
+else
+    IS_CUSTOM_TEMPLATE=1
+fi
+TEMP_PATH=./bin/actions.runner.service.temp
+CONFIG_PATH=.service
+
+user_id=`id -u`
+
+# systemctl must run as sudo
+# this script is a convenience wrapper around systemctl
+if [ $user_id -ne 0 ]; then
+    echo "Must run as sudo"
+    exit 1
+fi
+
+function failed()
+{
+   local error=${1:-Undefined error}
+   echo "Failed: $error" >&2
+   exit 1
+}
+
+if [ ! -f "${TEMPLATE_PATH}" ]; then
+    if [[ $IS_CUSTOM_TEMPLATE = 0 ]]; then
+        failed "Must run from runner root or install is corrupt"
+    else
+        failed "Service file at '$GITHUB_ACTIONS_RUNNER_SERVICE_TEMPLATE' using GITHUB_ACTIONS_RUNNER_SERVICE_TEMPLATE env variable is not found"
+    fi
+fi
+
+#check if we run as root
+if [[ $(id -u) != "0" ]]; then
+    echo "Failed: This script requires to run with sudo." >&2
+    exit 1
+fi
+
+function install()
+{
+    echo "Creating launch runner in ${UNIT_PATH}"
+    if [ -f "${UNIT_PATH}" ]; then
+        failed "error: exists ${UNIT_PATH}"
+    fi
+
+    if [ -f "${TEMP_PATH}" ]; then
+      rm "${TEMP_PATH}" || failed "failed to delete ${TEMP_PATH}"
+    fi
+
+    # can optionally use username supplied
+    run_as_user=${arg_2:-$SUDO_USER}
+    echo "Run as user: ${run_as_user}"
+
+    run_as_uid=$(id -u ${run_as_user}) || failed "User does not exist"
+    echo "Run as uid: ${run_as_uid}"
+
+    run_as_gid=$(id -g ${run_as_user}) || failed "Group not available"
+    echo "gid: ${run_as_gid}"
+
+    sed "s/{{User}}/${run_as_user}/g; s/{{Description}}/$(echo ${SVC_DESCRIPTION} | sed -e 's/[\/&]/\\&/g')/g; s/{{RunnerRoot}}/$(echo ${RUNNER_ROOT} | sed -e 's/[\/&]/\\&/g')/g;" "${TEMPLATE_PATH}" > "${TEMP_PATH}" || failed "failed to create replacement temp file"
+    mv "${TEMP_PATH}" "${UNIT_PATH}" || failed "failed to copy unit file"
+
+    # Recent Fedora based Linux (CentOS/Redhat) has SELinux enabled by default
+    # We need to restore security context on the unit file we added otherwise SystemD have no access to it.
+    command -v getenforce > /dev/null
+    if [ $? -eq 0 ]
+    then
+        selinuxEnabled=$(getenforce)
+        if [[ $selinuxEnabled == "Enforcing" ]]
+        then
+            # SELinux is enabled, we will need to Restore SELinux Context for the service file
+            restorecon -r -v "${UNIT_PATH}" || failed "failed to restore SELinux context on ${UNIT_PATH}"
+        fi
+    fi
+    
+    # unit file should not be executable and world writable
+    chmod 664 "${UNIT_PATH}" || failed "failed to set permissions on ${UNIT_PATH}"
+    systemctl daemon-reload || failed "failed to reload daemons"
+    
+    # Since we started with sudo, runsvc.sh will be owned by root. Change this to current login user.    
+    cp ./bin/runsvc.sh ./runsvc.sh || failed "failed to copy runsvc.sh"
+    chown ${run_as_uid}:${run_as_gid} ./runsvc.sh || failed "failed to set owner for runsvc.sh"
+    chmod 755 ./runsvc.sh || failed "failed to set permission for runsvc.sh"
+
+    systemctl enable ${SVC_NAME} || failed "failed to enable ${SVC_NAME}"
+
+    echo "${SVC_NAME}" > ${CONFIG_PATH} || failed "failed to create .service file"
+    chown ${run_as_uid}:${run_as_gid} ${CONFIG_PATH} || failed "failed to set permission for ${CONFIG_PATH}"
+}
+
+function start()
+{
+    systemctl start ${SVC_NAME} || failed "failed to start ${SVC_NAME}"
+    status    
+}
+
+function stop()
+{
+    systemctl stop ${SVC_NAME} || failed "failed to stop ${SVC_NAME}"    
+    status
+}
+
+function uninstall()
+{
+    if service_exists; then
+        stop
+        systemctl disable ${SVC_NAME} || failed "failed to disable ${SVC_NAME}"
+        rm "${UNIT_PATH}" || failed "failed to delete ${UNIT_PATH}"
+    else
+        echo "Service ${SVC_NAME} is not installed"
+    fi    
+    if [ -f "${CONFIG_PATH}" ]; then
+      rm "${CONFIG_PATH}" || failed "failed to delete ${CONFIG_PATH}"
+    fi
+    systemctl daemon-reload || failed "failed to reload daemons"
+}
+
+function service_exists() {
+    if [ -f "${UNIT_PATH}" ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+function status()
+{
+    if service_exists; then
+        echo
+        echo "${UNIT_PATH}"
+    else
+        echo
+        echo "not installed"
+        echo
+        exit 1
+    fi
+
+    systemctl --no-pager status ${SVC_NAME}
+}
+
+function usage()
+{
+    echo
+    echo Usage:
+    echo "./svc.sh [install, start, stop, status, uninstall]"
+    echo "Commands:"
+    echo "   install [user]: Install runner service as Root or specified user."
+    echo "   start: Manually start the runner service."
+    echo "   stop: Manually stop the runner service."
+    echo "   status: Display status of runner service."
+    echo "   uninstall: Uninstall runner service."
+    echo
+}
+
+case $SVC_CMD in
+   "install") install;;
+   "status") status;;
+   "uninstall") uninstall;;
+   "start") start;;
+   "stop") stop;;
+   "status") status;;
+   *) usage;;
+esac
+
+exit 0
+root@ubuntu:/tmp/actions-runner$ ./svc.sh install
+Creating launch runner in /etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service
+Run as user: 
+Run as uid: 0
+gid: 0
+Created symlink /etc/systemd/system/multi-user.target.wants/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service → /etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service.
+root@ubuntu:/tmp/actions-runner$ ./svc.sh status 
+
+/etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service
+○ actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service - GitHub Actions Runner (paindlasandeep-paindlasandeep.sandeep-ga)
+     Loaded: loaded (/etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service; enabled; preset: enabled)
+     Active: inactive (dead)
+root@ubuntu:/tmp/actions-runner$ ./svc.sh start
+
+/etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service
+● actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service - GitHub Actions Runner (paindlasandeep-paindlasandeep.sandeep-ga)
+     Loaded: loaded (/etc/systemd/system/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-30 10:08:57 UTC; 19ms ago
+   Main PID: 29736 (runsvc.sh)
+      Tasks: 2 (limit: 2237)
+     Memory: 1.4M (peak: 1.4M)
+        CPU: 7ms
+     CGroup: /system.slice/actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service
+             ├─29736 /bin/bash /tmp/actions-runner/runsvc.sh
+             └─29739 ./externals/node24/bin/node ./bin/RunnerService.js
+
+Dec 30 10:08:57 ubuntu systemd[1]: Started actions.runner.paindlasandeep-paindlasandeep.sandeep-ga.service - …eep-ga).
+Dec 30 10:08:58 ubuntu runsvc.sh[29736]: .path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/…snap/bin
+Hint: Some lines were ellipsized, use -l to show in full.
+root@ubuntu:/tmp/actions-runner$ 
