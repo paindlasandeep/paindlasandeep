@@ -1,3 +1,6 @@
+How to install a github actions runner 
+1.Go to organisation settings or repository settings 
+
 root@ubuntu:~$ pwd
 /root
 root@ubuntu:~$ cd /tmp/
